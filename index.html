@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Alunos</title>
+
+  <!-- Ícone do app quando instalado como PWA -->
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- Arquivo do manifesto PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3a5a9b">
+
+  <!-- Nosso CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📚 Cadastro de Alunos</h1>
+  </header>
+
+  <main>
+
+    <!-- ===================== FORMULÁRIO ===================== -->
+    <section class="card">
+      <h2 id="form-titulo">Novo Aluno</h2>
+
+      <form id="form-aluno">
+        <!-- Campo escondido que guarda o ID do aluno quando estamos editando -->
+        <input type="hidden" id="aluno-id">
+
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" placeholder="Ex: Maria da Silva" required>
+
+        <label for="turma">Turma</label>
+        <input type="text" id="turma" placeholder="Ex: 3º Ano A" required>
+
+        <label for="idade">Idade</label>
+        <input type="number" id="idade" placeholder="Ex: 15" min="1" max="150" required>
+
+        <div class="botoes-form">
+          <button type="submit" id="btn-salvar">Salvar</button>
+          <button type="button" id="btn-cancelar" class="secundario" hidden>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== PESQUISA ===================== -->
+    <section class="card">
+      <label for="pesquisa">🔍 Pesquisar por nome ou turma</label>
+      <input type="text" id="pesquisa" placeholder="Digite para filtrar...">
+    </section>
+
+    <!-- ===================== LISTA DE ALUNOS ===================== -->
+    <section class="card">
+      <h2>Alunos cadastrados</h2>
+      <div id="lista-alunos">
+        <!-- Os cartões dos alunos são inseridos aqui pelo JavaScript -->
+      </div>
+      <p id="mensagem-vazio" class="vazio" hidden>Nenhum aluno cadastrado ainda.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Feito para fins didáticos • Cadastro de Alunos</p>
+  </footer>
+
+  <!-- Nosso JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
